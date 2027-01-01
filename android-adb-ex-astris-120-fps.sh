@@ -11,4 +11,6 @@ PATH="$PATH:$USERPROFILE/AppData/Local/Android/sdk/platform-tools:${HOME}/Librar
 
 adb shell "echo \"$(cat "android/ex-astris-120-fps.sh" | base64)\" | base64 -d | sh"
 
+read -n 1 -s -r -p "Press any key to continue..."
+echo
 exit
