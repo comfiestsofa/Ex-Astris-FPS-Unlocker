@@ -1,4 +1,5 @@
 #!/usr/bin/env sh
+# Global
 if [[ -d "$HOME/Library/Containers/com.gryphline.exastris.ios" ]]; then
 	EX_ASTRIS_GRAPHICS_SETTINGS="$HOME/Library/Containers/com.gryphline.exastris.ios/Data/Documents/GraphicOptionSaveSetting"
 	if [[ -f "$EX_ASTRIS_GRAPHICS_SETTINGS" ]]; then
@@ -7,10 +8,17 @@ if [[ -d "$HOME/Library/Containers/com.gryphline.exastris.ios" ]]; then
 
 		# Display the updated file
 		cat "$EX_ASTRIS_GRAPHICS_SETTINGS"
+		echo
+
+		echo "Successfully patched Global Ex Astris: com.gryphline.exastris.gp"
+		success=1
 	else
 		echo "Please open Ex Astris and let it reach at least the Gryphline/Nous Wave Studio logos, then fully close the game. (Error: Couldn't find $FILE)"
 	fi
-elif [[ -d "$HOME/Library/Containers/com.hypergryph.exastris.ios" ]]; then
+fi
+
+# China
+if [[ -d "$HOME/Library/Containers/com.hypergryph.exastris.ios" ]]; then
 	EX_ASTRIS_GRAPHICS_SETTINGS="$HOME/Library/Containers/com.hypergryph.exastris.ios/Data/Documents/GraphicOptionSaveSetting"
 	if [[ -f "$EX_ASTRIS_GRAPHICS_SETTINGS" ]]; then
 		# Update frameRate to 120
@@ -18,10 +26,16 @@ elif [[ -d "$HOME/Library/Containers/com.hypergryph.exastris.ios" ]]; then
 
 		# Display the updated file
 		cat "$EX_ASTRIS_GRAPHICS_SETTINGS"
+		echo
+
+		echo "Successfully patched China Ex Astris: com.hypergryph.exastris"
+		success=1
 	else
 		echo "Please open Ex Astris and let it reach at least the Hypergryph/Nous Wave Studio logos, then fully close the game. (Error: Couldn't find $FILE)"
 	fi
-else
+fi
+
+if [[ $success != 1 ]]; then
 	echo "Failed to find any Ex Astris installation (Global or China)."
 fi
 
