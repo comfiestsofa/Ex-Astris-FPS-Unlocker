@@ -13,7 +13,12 @@ All this is doing is modifying the JSON file (which has no extension) at `Graphi
 * Make sure you have ADB installed. Easiest way is probably by installing [Android Studio](https://developer.android.com/studio).
 * Enable Developer Mode and ADB on your Android device or emulator.
 	* Real Android device: https://developer.android.com/studio/debug/dev-options
-	* MuMuPlayer: Enabled by default. (Device Settings -> Developer options -> ADB debug) You might need to do `adb connect localhost:5555` manually if it doesn't work at first. https://www.mumuplayer.com/help/win/connect-adb.html
+	* MuMuPlayer: Enabled by default. Use one of the following to connect:
+		* `adb connect localhost:5555` (MuMuPlayer 5.x)
+		* `adb connect localhost:16384` (EXA-MuMuPlayer/YXEXA-12.0, MuMuPlayer 12, and MuMuPlayer 5.x)
+		* `adb connect localhost:7555` (Unknown)
+		* If you're having trouble, check your ADB port by clicking on the 3 lines next to Minimize, "Help Center", then "Problem Diagnosis". It'll be at the bottom of the page.
+			* On EXA-MuMuPlayer, this is the second option in the menu, "问题诊断" (Problem Diagnosis) with a power plug icon, which is underneath "设置中心" (Settings).
 	* BlueStacks: https://support.bluestacks.com/hc/articles/23925869130381-How-to-enable-Android-Debug-Bridge-on-BlueStacks-5
 * Make sure you've run the game at least once before.
 * Fully close the game if you have it running.
